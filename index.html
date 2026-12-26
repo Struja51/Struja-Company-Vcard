@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STRUJA COMPANY | Digitalna Vizitka</title>
+    <style>
+        :root {
+            --bg-color: #000000;
+            --card-bg: rgba(10, 12, 16, 0.96);
+            --surface-btn: #11151d;
+            --accent: #7cc4ff;
+            --accent-hover: #a8daff;
+            --accent-glow: rgba(124, 196, 255, 0.22);
+            --text-main: #f3f6fa;
+            --text-muted: #8b95a5;
+            --border-color: #212836;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image:
+                linear-gradient(rgba(124, 196, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(124, 196, 255, 0.03) 1px, transparent 1px),
+                radial-gradient(circle at 50% 10%, var(--accent-glow), transparent 55%);
+            background-size: 28px 28px, 28px 28px, 100% 100%;
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            width: 100%;
+            max-width: 390px;
+            border-radius: 22px;
+            padding: 32px 24px 26px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 24px 50px rgba(0, 0, 0, 0.9), 0 0 36px rgba(124, 196, 255, 0.14);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #c9d6e3, var(--accent), #c9d6e3, transparent);
+        }
+
+        .profile-pic {
+            width: 112px;
+            height: 112px;
+            margin: 0 auto 16px;
+            border-radius: 22px;
+            background: #000000;
+            border: 2px solid rgba(124, 196, 255, 0.45);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 24px rgba(124, 196, 255, 0.22);
+        }
+
+        .profile-pic img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .logo-fallback {
+            font-size: 42px;
+            line-height: 1;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(124, 196, 255, 0.1);
+            color: var(--accent);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
+            padding: 5px 12px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+            border: 1px solid rgba(124, 196, 255, 0.35);
+        }
+
+        h1 {
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .name {
+            font-size: 16px;
+            color: var(--text-main);
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        .subtitle {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.55;
+            margin-bottom: 22px;
+        }
+
+        .btn-save {
+            display: block;
+            width: 100%;
+            background: linear-gradient(135deg, #d8e8f8 0%, #7cc4ff 55%, #4a9ae0 100%);
+            color: #05080f;
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            margin-bottom: 14px;
+            transition: filter 0.2s, transform 0.1s;
+            box-shadow: 0 6px 20px rgba(124, 196, 255, 0.25);
+        }
+
+        .btn-save:hover, .btn-save:active {
+            filter: brightness(1.08);
+            transform: scale(0.99);
+        }
+
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .link-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 12px 16px;
+            background: var(--surface-btn);
+            color: var(--text-main);
+            text-decoration: none;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            border: 1px solid var(--border-color);
+            transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
+        }
+
+        .link-btn:hover {
+            border-color: var(--accent);
+            box-shadow: 0 0 14px rgba(124, 196, 255, 0.15);
+            transform: translateY(-1px);
+        }
+
+        .qr-box {
+            margin-top: 22px;
+            padding: 14px;
+            border-radius: 14px;
+            background: #ffffff;
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 0 24px rgba(124, 196, 255, 0.18);
+        }
+
+        .qr-fallback {
+            max-width: 180px;
+            font-size: 11px;
+            color: #090d14;
+            word-break: break-all;
+            text-align: center;
+        }
+
+        .qr-caption {
+            font-size: 11px;
+            font-weight: 800;
+            color: #090d14;
+            letter-spacing: 0.6px;
+        }
+
+        .cert-footer {
+            margin-top: 20px;
+            padding: 10px 14px;
+            border-radius: 12px;
+            border: 1px solid rgba(124, 196, 255, 0.28);
+            background: rgba(124, 196, 255, 0.06);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--accent);
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="profile-pic">
+            <img id="brand-logo" src="logo.png" alt="STRUJA COMPANY logo" onerror="prikaziFallback()">
+            <span id="logo-fallback" class="logo-fallback" style="display:none;">⚡</span>
+        </div>
+
+        <div class="badge">Digitalna Vizitka</div>
+        <h1>STRUJA COMPANY</h1>
+        <p class="name">Luka Barać</p>
+        <p class="subtitle">
+            Servis elektronike • Auto-dijagnostika<br>
+            Trg Gojka Šuška, 21230 Sinj, Hrvatska
+        </p>
+
+        <button class="btn-save" onclick="spremiKontakt()">+ Spremi kontakt u mobitel</button>
+
+        <div class="links">
+            <a href="tel:+385993792511" class="link-btn">📞 Poziv (099 379 2511)</a>
+            <a href="https://wa.me/385993792511" target="_blank" rel="noopener" class="link-btn">💬 WhatsApp</a>
+            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=baracluka18@gmail.com" target="_blank" rel="noopener" class="link-btn">✉️ E-mail (Gmail)</a>
+            <a href="https://www.instagram.com/struja_51/" target="_blank" rel="noopener" class="link-btn">📸 Instagram (@struja_51)</a>
+            <a href="https://struja51.github.io/Struja_Company_web/" target="_blank" rel="noopener" class="link-btn">🌐 Web stranica</a>
+        </div>
+
+        <div class="qr-box">
+            <div id="qrcode"></div>
+            <div id="qr-fallback" class="qr-fallback" style="display:none;"></div>
+            <div class="qr-caption">SKENIRAJ ZA VIZITKU</div>
+        </div>
+
+        <div class="cert-footer">
+            🛡️ Univerzalni certifikat • 2027
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script>
+        // Zamijeni ovim točnim GitHub Pages URL-om repozitorija čim bude aktivan
+        const VIZITKA_URL = "https://struja51.github.io/Struja_Company_web/";
+
+        function prikaziFallback() {
+            document.getElementById("brand-logo").style.display = "none";
+            document.getElementById("logo-fallback").style.display = "inline";
+        }
+
+        function spremiKontakt() {
+            const vCard = [
+                "BEGIN:VCARD",
+                "VERSION:3.0",
+                "FN:Luka Barać - Struja Company",
+                "N:Barać;Luka;;;",
+                "ORG:STRUJA COMPANY",
+                "TITLE:Elektronika & Auto-dijagnostika",
+                "TEL;TYPE=CELL:+385993792511",
+                "EMAIL:baracluka18@gmail.com",
+                "URL:https://struja51.github.io/Struja_Company_web/",
+                "ADR;TYPE=WORK:;;Trg Gojka Šuška;Sinj;;21230;Hrvatska",
+                "NOTE:Servis elektronike i auto-dijagnostika. IG: @struja_51",
+                "END:VCARD"
+            ].join("\n");
+
+            const blob = new Blob([vCard], { type: "text/vcard;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "Luka_Barac_Struja_Company.vcf";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        const qrContainer = document.getElementById("qrcode");
+        const qrFallback = document.getElementById("qr-fallback");
+
+        if (typeof QRCode !== "undefined") {
+            new QRCode(qrContainer, {
+                text: VIZITKA_URL,
+                width: 156,
+                height: 156,
+                colorDark: "#05080f",
+                colorLight: "#ffffff",
+                correctLevel: QRCode.CorrectLevel.H
+            });
+        } else {
+            qrContainer.style.display = "none";
+            qrFallback.style.display = "block";
+            qrFallback.innerHTML = `<a href="${VIZITKA_URL}" target="_blank" rel="noopener">${VIZITKA_URL}</a>`;
+        }
+    </script>
+
+</body>
+</html>
