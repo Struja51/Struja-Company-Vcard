@@ -83,11 +83,6 @@
             display: block;
         }
 
-        .logo-fallback {
-            font-size: 42px;
-            line-height: 1;
-        }
-
         .badge {
             display: inline-block;
             background: rgba(124, 196, 255, 0.1);
@@ -218,8 +213,7 @@
 
     <div class="card">
         <div class="profile-pic">
-            <img id="brand-logo" src="STRUJA%20COMPANY%20logo.png" alt="STRUJA COMPANY logo" onerror="prikaziFallback()">
-            <span id="logo-fallback" class="logo-fallback" style="display:none;">⚡</span>
+            <img id="brand-logo" src="STRUJA%20COMPANY%20logo.png" alt="STRUJA COMPANY logo" onerror="ponovnoPokusajLogo()">
         </div>
 
         <div class="badge">Digitalna Vizitka</div>
@@ -254,10 +248,13 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <script>
         const VIZITKA_URL = "https://struja51.github.io/Struja_Company_web/";
+        let logoRetryDone = false;
 
-        function prikaziFallback() {
-            document.getElementById("brand-logo").style.display = "none";
-            document.getElementById("logo-fallback").style.display = "inline";
+        function ponovnoPokusajLogo() {
+            if (logoRetryDone) return;
+            logoRetryDone = true;
+            const img = document.getElementById("brand-logo");
+            img.src = `STRUJA%20COMPANY%20logo.png?v=${Date.now()}`;
         }
 
         function spremiKontakt() {
@@ -278,35 +275,4 @@
 
             const blob = new Blob([vCard], { type: "text/vcard;charset=utf-8" });
             const url = URL.createObjectURL(blob);
-            const a = document.createElement("a");
-            a.href = url;
-            a.download = "Luka_Barac_Struja_Company.vcf";
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-        }
-
-        const qrContainer = document.getElementById("qrcode");
-        const qrFallback = document.getElementById("qr-fallback");
-
-        if (typeof QRCode !== "undefined") {
-            new QRCode(qrContainer, {
-                text: VIZITKA_URL,
-                width: 156,
-                height: 156,
-                colorDark: "#05080f",
-                colorLight: "#ffffff",
-                correctLevel: QRCode.CorrectLevel.H
-            });
-        } else {
-            qrContainer.style.display = "none";
-            qrFallback.style.display = "block";
-            qrFallback.innerHTML = `<a href="${VIZITKA_URL}" target="_blank" rel="noopener">${VIZITKA_URL}</a>`;
-        }
-    </script>
-
-</body>
-</html>
-
-</html>
+            
